@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primal Fuel Nutrition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --panel:#f5f5f5;
+    --panel2:#f7f5f2;
+    --line:#e5e5e5;
+    --ink:#1d1d1f;
+    --ink-2:#6e6e73;
+    --ink-3:#9a9a9e;
+    --orange:#fa7e0e;
+    --orange-soft:#fff1e2;
+    --maxw:1100px;
+    --textw:680px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .col{max-width:var(--textw);margin-left:auto;margin-right:auto;}
+
+  .label{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    color:var(--ink-3);
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .label.left{justify-content:flex-start;}
+  .label svg{flex:none;width:14px;height:14px;}
+  .label svg path{stroke:var(--orange);stroke-width:2.5;fill:none;stroke-linecap:round;}
+
+  h1,h2,h3{
+    font-weight:800;
+    letter-spacing:-0.03em;
+    line-height:1.06;
+  }
+
+  h2{font-size:clamp(34px,5.2vw,54px);}
+  h3{font-size:clamp(19px,2vw,23px);font-weight:700;}
+
+  p.lede{
+    font-size:clamp(17px,1.6vw,21px);
+    color:var(--ink-2);
+    font-weight:400;
+  }
+
+  p{font-size:16px;color:var(--ink-2);}
+
+  /* ---------- Scribble accent ---------- */
+  .scribble-wrap{position:relative;display:inline-block;}
+  .scribble{
+    position:absolute;
+    left:-2%;
+    right:-2%;
+    bottom:-0.12em;
+    width:104%;
+    height:0.22em;
+    z-index:-1;
+  }
+  .scribble path{stroke:var(--orange);stroke-width:6;fill:none;stroke-linecap:round;}
+  .accent{color:var(--orange);}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:16px 34px;
+    background:var(--orange);
+    color:#ffffff;
+    font-weight:700;
+    font-size:16px;
+    border-radius:980px;
+    border:none;
+    cursor:pointer;
+    transition:opacity .2s ease, transform .2s ease, box-shadow .2s ease;
+    box-shadow:0 8px 24px -8px rgba(250,126,14,0.5);
+  }
+  .btn:hover{opacity:0.92;transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(250,126,14,0.6);}
+
+  .link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:15px;
+    font-weight:500;
+    color:var(--ink-2);
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .link:hover{border-color:var(--ink);color:var(--ink);}
+
+  /* ---------- Header ---------- */
+  header{
+    padding:32px 0 0;
+    display:flex;
+    justify-content:center;
+  }
+  .logo-mark{height:34px;width:auto;border-radius:6px;}
+
+  /* ---------- Section base ---------- */
+  section{
+    padding:120px 0;
+    text-align:center;
+    position:relative;
+  }
+  section.white + section.white{border-top:1px solid var(--line);}
+  section.panel{background:var(--panel2);}
+  section.left{text-align:left;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:90px;}
+  .hero h1{
+    font-size:clamp(40px,6.8vw,86px);
+    max-width:940px;
+    margin:0 auto 26px;
+  }
+  .hero p.lede{max-width:580px;margin:0 auto 56px;}
+
+  /* VSL */
+  .vsl{
+    position:relative;
+    max-width:880px;
+    margin:0 auto;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    aspect-ratio:16/9;
+    background:var(--panel);
+  }
+  .vsl img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .vsl:hover img{transform:scale(1.025);}
+  .play-btn{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:72px;height:72px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.85);
+    border:1.5px solid rgba(0,0,0,0.08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    backdrop-filter:blur(4px);
+    transition:transform .25s ease;
+  }
+  .vsl:hover .play-btn{transform:translate(-50%,-50%) scale(1.06);}
+  .play-btn svg{width:22px;height:22px;}
+
+  .hero-actions{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+    margin-top:40px;
+  }
+  .trust-line{font-size:14px;color:var(--ink-3);}
+
+  /* ---------- Stats band ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    max-width:var(--maxw);
+    margin:0 auto;
+  }
+  .stat{padding:0 24px;}
+  .stat .num{
+    font-size:clamp(40px,5.5vw,64px);
+    font-weight:800;
+    color:var(--orange);
+    letter-spacing:-0.03em;
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .stat .lbl{font-size:14px;color:var(--ink-2);font-weight:500;}
+  .stats .stat + .stat{border-left:1px solid var(--line);}
+
+  /* ---------- Pain section ---------- */
+  .pain-list{
+    max-width:var(--textw);
+    margin:56px auto 0;
+    text-align:left;
+  }
+  .pain-item{
+    padding:26px 0;
+    border-top:1px solid var(--line);
+    font-size:18px;
+    color:var(--ink);
+    font-weight:600;
+  }
+  .pain-item:last-child{border-bottom:1px solid var(--line);}
+  .pain-foot{margin-top:48px;}
+  .pain-foot strong{color:var(--ink);font-weight:700;}
+
+  /* ---------- Pivot ---------- */
+  .pivot h2{max-width:760px;margin:0 auto 20px;}
+  .pivot p.lede{max-width:600px;margin:0 auto;}
+
+  /* ---------- Method ---------- */
+  .method-head{margin-bottom:24px;}
+  .method-head p.lede{margin:0 auto;}
+  .steps{
+    max-width:var(--textw);
+    margin:64px auto 0;
+    text-align:left;
+  }
+  .step{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:24px;
+    padding:32px 0;
+    border-top:1px solid var(--line);
+    transition:padding-left .25s ease;
+  }
+  .step:last-child{border-bottom:1px solid var(--line);}
+  .step:hover{padding-left:10px;}
+  .step .num{
+    font-size:14px;
+    font-weight:700;
+    color:var(--orange);
+    padding-top:2px;
+  }
+  .step h3{margin-bottom:10px;}
+  .step p{font-size:15px;}
+
+  /* ---------- Story ---------- */
+  .story{text-align:left;}
+  .story-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:72px;
+    align-items:start;
+  }
+  .story-img{
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .story-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .story-img:hover img{transform:scale(1.03);}
+  .story-content p{margin-bottom:20px;max-width:600px;}
+  .story-content p strong{color:var(--ink);font-weight:700;}
+  .pull-quote{
+    font-size:clamp(22px,2.6vw,28px);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+    line-height:1.35;
+    max-width:560px;
+    margin:36px 0;
+    border-left:3px solid var(--orange);
+    padding-left:24px;
+  }
+  .story-sig{margin-top:32px;}
+  .story-sig .name{font-weight:700;font-size:15px;}
+  .story-sig .role{font-size:14px;color:var(--ink-3);}
+
+  /* ---------- Tiers ---------- */
+  .tiers{
+    max-width:var(--textw);
+    margin:64px auto 0;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+  .tier{
+    padding:32px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:var(--bg);
+  }
+  .tier.featured{
+    background:var(--orange);
+    border-color:var(--orange);
+    box-shadow:0 16px 40px -16px rgba(250,126,14,0.55);
+    transform:scale(1.015);
+  }
+  .tier-name{
+    font-size:clamp(20px,2.2vw,26px);
+    font-weight:800;
+    color:var(--orange);
+    letter-spacing:-0.02em;
+    margin-bottom:10px;
+  }
+  .tier.featured .tier-name{color:#ffffff;}
+  .tier-promise{font-size:17px;color:var(--ink);font-weight:600;margin-bottom:16px;}
+  .tier.featured .tier-promise{color:#ffffff;}
+  .tier-includes{font-size:15px;color:var(--ink-2);line-height:1.85;}
+  .tier.featured .tier-includes{color:rgba(255,255,255,0.92);}
+  .tier-tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:#ffffff;
+    background:rgba(255,255,255,0.18);
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:14px;
+  }
+
+  /* ---------- Proof ---------- */
+  .proof-note{
+    color:var(--ink-3);
+    font-size:15px;
+    max-width:560px;
+    margin:14px auto 0;
+  }
+  .proof-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+    margin-top:56px;
+    text-align:left;
+  }
+  .proof-thumb{
+    aspect-ratio:4/3;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:var(--panel);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:20px;
+    transition:background .25s ease;
+  }
+  .proof-card:hover .proof-thumb{background:var(--orange-soft);}
+  .proof-thumb .play-btn{width:48px;height:48px;}
+  .proof-thumb .play-btn svg{width:16px;height:16px;}
+  .proof-card .client{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .proof-card h3{font-size:17px;margin-bottom:8px;}
+  .proof-card p{font-size:14px;}
+
+  /* ---------- Final CTA ---------- */
+  .cta-final h2{max-width:680px;margin:0 auto 20px;}
+  .cta-final p.lede{max-width:580px;margin:0 auto 40px;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:56px 0;text-align:center;}
+  footer .logo-mark{height:24px;margin:0 auto 16px;}
+  footer .fine{font-size:13px;color:var(--ink-3);}
+
+  /* ---------- Reveal animation (staggered) ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .pain-item:nth-child(1){transition-delay:0s;}
+  .pain-item:nth-child(2){transition-delay:.05s;}
+  .pain-item:nth-child(3){transition-delay:.1s;}
+  .pain-item:nth-child(4){transition-delay:.15s;}
+  .pain-item:nth-child(5){transition-delay:.2s;}
+  .pain-item:nth-child(6){transition-delay:.25s;}
+  .step:nth-child(1){transition-delay:0s;}
+  .step:nth-child(2){transition-delay:.06s;}
+  .step:nth-child(3){transition-delay:.12s;}
+  .step:nth-child(4){transition-delay:.18s;}
+  .tier:nth-child(1){transition-delay:0s;}
+  .tier:nth-child(2){transition-delay:.08s;}
+  .tier:nth-child(3){transition-delay:.16s;}
+  .proof-card:nth-child(1){transition-delay:0s;}
+  .proof-card:nth-child(2){transition-delay:.08s;}
+  .proof-card:nth-child(3){transition-delay:.16s;}
+  .stat:nth-child(1){transition-delay:0s;}
+  .stat:nth-child(2){transition-delay:.08s;}
+  .stat:nth-child(3){transition-delay:.16s;}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .story-grid{grid-template-columns:1fr;gap:36px;}
+    .story-img{max-width:420px;}
+    .proof-grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr;gap:32px;}
+    .stats .stat + .stat{border-left:none;border-top:1px solid var(--line);padding-top:32px;}
+  }
+  @media (max-width:560px){
+    section{padding:80px 0;}
+    .hero{padding-top:60px;}
+    .pain-item{font-size:16px;}
+    .tier.featured{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <img class="logo-mark" src="assets/primal-fuel-logo.png" alt="Primal Fuel Nutrition">
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero white">
+  <div class="wrap">
+    <div class="label reveal in">
+      <svg viewBox="0 0 14 14"><path d="M1 1 L7 13 M5 1 L11 13 M9 1 L13 9"/></svg>
+      Primal Fuel Method
+    </div>
+    <h1 class="reveal in">You know what to do, mate.<br>You just <span class="scribble-wrap">don't do it.<svg class="scribble" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M2 14 Q60 2, 150 12 T298 8"/></svg></span></h1>
+    <p class="lede reveal in">Not because you're lazy. Every plan you've tried was built for someone else's schedule, someone else's body, someone else's life. This one's built for yours.</p>
+    <div class="vsl reveal in">
+      <img src="assets/ivy-sardi.jpg" alt="Ivy Sardi, Primal Fuel Nutrition">
+      <div class="play-btn" aria-label="Play video">
+        <svg viewBox="0 0 24 24" fill="#1d1d1f"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+    </div>
+    <div class="hero-actions reveal in">
+      <a class="btn" href="#apply">Apply for Primal Fuel</a>
+      <a class="link" href="#method">See how it works ›</a>
+      <div class="trust-line">100+ blokes coached. No fad diets. No gym bro nonsense.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="panel">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal">
+        <div class="num">100+</div>
+        <div class="lbl">Blokes coached</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">2</div>
+        <div class="lbl">Years running Primal Fuel</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">12</div>
+        <div class="lbl">Weeks to feel like yourself again</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PAIN ===================== -->
+<section class="pain white">
+  <div class="wrap">
+    <div class="col reveal">
+      <h2>Sound familiar?</h2>
+    </div>
+    <div class="pain-list">
+      <div class="pain-item reveal">You avoid mirrors, photos, and anything that means taking your shirt off.</div>
+      <div class="pain-item reveal">You've started more diets than you can count, and quietly binned every one.</div>
+      <div class="pain-item reveal">You keep saying Monday, and Monday keeps not happening.</div>
+      <div class="pain-item reveal">You're switched on and in control everywhere, except here.</div>
+      <div class="pain-item reveal">The dating apps have gone quiet, and deep down you know why.</div>
+      <div class="pain-item reveal">Late at night, you wonder if this is just it now, for good.</div>
+    </div>
+    <div class="col pain-foot reveal">
+      <p class="lede">None of that makes you broken, mate. It's just what happens when you do the wrong things, the right way, for years. <strong>The problem was never you. It was the plan.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PIVOT ===================== -->
+<section class="pivot panel">
+  <div class="wrap">
+    <h2 class="reveal">This isn't about willpower. It's about <span class="accent">input.</span></h2>
+    <p class="lede reveal">Your body's been doing exactly what it's been told, given what it's been getting. Change what you're feeding it, and the response changes too, even after everything else has flopped.</p>
+  </div>
+</section>
+
+<!-- ===================== METHOD ===================== -->
+<section class="method white" id="method">
+  <div class="wrap">
+    <div class="col method-head reveal">
+      <div class="label">
+        <svg viewBox="0 0 14 14"><path d="M1 1 L7 13 M5 1 L11 13 M9 1 L13 9"/></svg>
+        How this is different
+      </div>
+      <h2>The Primal Fuel Method</h2>
+      <p class="lede" style="margin-top:18px;">Low fat carnivore. Hybrid training. Built for blokes with real jobs, real travel, and a real history of false starts.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">01</div>
+        <div>
+          <h3>Remove, not manage</h3>
+          <p>Every other plan asked you to manage cravings. This removes the foods that caused them in the first place, so there's nothing left to fight.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="num">02</div>
+        <div>
+          <h3>Rebuild, not just shrink</h3>
+          <p>Hybrid strength and conditioning training rebuilds the muscle that makes the visible difference between smaller and actually looking like yourself again.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="num">03</div>
+        <div>
+          <h3>Built for your life</h3>
+          <p>No meal prep. No tracking. Eat meat, train efficiently, repeat. It travels, it survives the business dinners, and it doesn't fall apart the first week your schedule does.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="num">04</div>
+        <div>
+          <h3>Apply, then talk</h3>
+          <p>If it looks like a fit, you'll have a private conversation, not a pitch, to work out the right level of support for where you're at right now.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STORY ===================== -->
+<section class="story white">
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-img reveal">
+        <img src="assets/ivy-sardi.jpg" alt="Ivy Sardi">
+      </div>
+      <div class="story-content reveal">
+        <div class="label left">
+          <svg viewBox="0 0 14 14"><path d="M1 1 L7 13 M5 1 L11 13 M9 1 L13 9"/></svg>
+          Why I do this
+        </div>
+        <h2 style="margin-bottom:24px;">From the floor of a prison cell to coaching 100+ blokes back into their bodies</h2>
+        <p>Growing up, sport was everything. Basketball was the thing I woke up for, training, competing, chasing a shot at playing in the US. I was fit, driven, and I knew exactly who I was.</p>
+        <p>At 17, I went up for a dunk, came down wrong, and destroyed my knee. Multiple surgeries followed, then a year where I was told to do nothing. No rehab, no sport, nothing. For a kid whose whole identity was built on being an athlete, that year took everything with it.</p>
+        <p>I didn't know who I was without it. Over the next few years that loss turned into something darker. Drugs, partying, and an addiction that eventually ran every part of my life. It got bad enough that it cost me my freedom, a year in prison followed by a year on house arrest.</p>
+        <div class="pull-quote">The gym never gave me a six pack that mattered. It gave me discipline. Everything else came from that.</div>
+        <p>Prison is where I got sober, and where I found training again. Not for how it looked, but for what it gave me back: routine, structure, and the same drive I'd lost at 17. I kept that routine when I came home, and eventually started talking openly about where I'd been.</p>
+        <p>People started reaching out. Not for my story, for help getting back to themselves, the same way training had brought me back to mine. <strong>That's what became Primal Fuel</strong>, two years in, 100+ blokes coached, built on the same thing that rebuilt me: the right input, applied consistently.</p>
+        <div class="story-sig">
+          <div class="name">Ivy Sardi</div>
+          <div class="role">Founder, Primal Fuel Nutrition</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIERS ===================== -->
+<section class="tiers-section panel">
+  <div class="wrap">
+    <div class="col reveal">
+      <div class="label">
+        <svg viewBox="0 0 14 14"><path d="M1 1 L7 13 M5 1 L11 13 M9 1 L13 9"/></svg>
+        Pick your level
+      </div>
+      <h2>Three ways to work with me</h2>
+      <p class="lede" style="margin-top:18px;">Same method. Different amount of support. We'll work out which one fits on your application call.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier reveal">
+        <div class="tier-name">Foundations</div>
+        <div class="tier-promise">The system and structure to do this yourself, without doing it alone.</div>
+        <div class="tier-includes">
+          The Primal Fuel Method protocol, written for zero meal prep<br>
+          Hybrid training program, progressive over 3 months<br>
+          Eating out and travel playbook<br>
+          Weekly group coaching call<br>
+          Private community access
+        </div>
+      </div>
+      <div class="tier featured reveal">
+        <div class="tier-tag">Most popular</div>
+        <div class="tier-name">Accelerator</div>
+        <div class="tier-promise">The system, personalised to your stats, your schedule, and your travel.</div>
+        <div class="tier-includes">
+          Everything in Foundations<br>
+          Small group coaching pod, bi-weekly live calls<br>
+          Personalised nutrition targets<br>
+          Personalised training program for your equipment and joints<br>
+          Bi-weekly 1:1 check-in<br>
+          Direct messaging access to me
+        </div>
+      </div>
+      <div class="tier reveal">
+        <div class="tier-name">Private</div>
+        <div class="tier-promise">The system, fully handled, with me in your corner the whole way.</div>
+        <div class="tier-includes">
+          Everything in Accelerator<br>
+          Weekly 1:1 coaching call with me<br>
+          Fully personalised program, adjusted weekly<br>
+          Daily DM access<br>
+          Milestone check ins at weeks 4, 8 and 12<br>
+          Re-entry session: dating, wardrobe, and showing up with confidence
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROOF ===================== -->
+<section class="proof white">
+  <div class="wrap">
+    <div class="col reveal">
+      <h2>What changes when the plan finally fits your life</h2>
+      <p class="proof-note">Video testimonials and case studies will be added here as clients complete their first 90 days.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card reveal">
+        <div class="proof-thumb">
+          <div class="play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+        <div class="client">Client name, age, location</div>
+        <h3>Result headline goes here</h3>
+        <p>Short summary of the transformation, starting point, what changed, and how it felt by the end of the program.</p>
+      </div>
+      <div class="proof-card reveal">
+        <div class="proof-thumb">
+          <div class="play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+        <div class="client">Client name, age, location</div>
+        <h3>Result headline goes here</h3>
+        <p>Short summary of the transformation, starting point, what changed, and how it felt by the end of the program.</p>
+      </div>
+      <div class="proof-card reveal">
+        <div class="proof-thumb">
+          <div class="play-btn"><svg viewBox="0 0 24 24" fill="#1d1d1f"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+        <div class="client">Client name, age, location</div>
+        <h3>Result headline goes here</h3>
+        <p>Short summary of the transformation, starting point, what changed, and how it felt by the end of the program.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA / APPLY ===================== -->
+<section class="cta-final panel" id="apply">
+  <div class="wrap">
+    <div class="label" style="justify-content:center;">
+      <svg viewBox="0 0 14 14"><path d="M1 1 L7 13 M5 1 L11 13 M9 1 L13 9"/></svg>
+      Ready when you are
+    </div>
+    <h2 class="reveal">Your body was never the problem.</h2>
+    <p class="lede reveal">It never got the right input. Apply below, and let's find out what changes when it finally does, at your age, with your schedule, and your history of false starts.</p>
+    <a class="btn reveal" href="https://your-application-link.com" target="_blank" rel="noopener">Apply for Primal Fuel</a>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <img class="logo-mark" src="assets/primal-fuel-logo.png" alt="Primal Fuel Nutrition">
+  <div class="fine">Primal Fuel Nutrition. All rights reserved.</div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
